@@ -5,6 +5,7 @@ class HierarchyLevel {
     this.id = data.id;
     this.level_order = data.level_order;
     this.name = data.name;
+    this.icon = data.icon;
     this.created_at = data.created_at;
   }
 
@@ -25,6 +26,7 @@ class HierarchyLevel {
       id: this.id,
       level_order: this.level_order,
       name: this.name,
+      icon: this.icon,
       created_at: this.created_at
     };
   }

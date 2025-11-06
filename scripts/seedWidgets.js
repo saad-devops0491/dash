@@ -49,7 +49,10 @@ const seedWidgets = async () => {
           unit: 'l/min',
           title: 'Oil flow rate',
           shortTitle: 'OFR',
-          icon: '/oildark.png',
+          icons: {
+            light: 'oillight-100',
+            dark: 'oildark'
+          },
           colorDark: '#4D3DF7',
           colorLight: '#F56C44'
         }
@@ -63,7 +66,10 @@ const seedWidgets = async () => {
           unit: 'l/min',
           title: 'Water flow rate',
           shortTitle: 'WFR',
-          icon: '/waterdark.png',
+          icons: {
+            light: 'waterlight',
+            dark: 'waterdark'
+          },
           colorDark: '#46B8E9',
           colorLight: '#F6CA58'
         }
@@ -77,7 +83,10 @@ const seedWidgets = async () => {
           unit: 'l/min',
           title: 'Gas flow rate',
           shortTitle: 'GFR',
-          icon: '/gasdark.png',
+          icons: {
+            light: 'gaslight',
+            dark: 'gasdark'
+          },
           colorDark: '#F35DCB',
           colorLight: '#38BF9D'
         }

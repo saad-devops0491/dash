@@ -30,7 +30,8 @@ router.get('/tree', protect, async (req, res) => {
         hierarchy: hierarchyTree,
         company_id: company_id,
         is_admin: req.user.role === 'admin',
-        user_company_id: req.user.company_id
+        user_company_id: req.user.company_id,
+        iconBase: '/public'
       }
     });
   } catch (error) {
@@ -117,7 +118,8 @@ WHERE h.company_id = $1;
           type: stat.type_name,
           count: parseInt(stat.count)
         })),
-        userRole: req.user.role
+        userRole: req.user.role,
+        iconBase: '/public'
       }
     });
   } catch (error) {

@@ -12,13 +12,14 @@ class Hierarchy {
     this.updated_at = data.updated_at;
     this.level_name = data.level_name;
     this.level_order = data.level_order;
+    this.icon = data.icon;
     this.company_name = data.company_name;
     this.parent_name = data.parent_name;
   }
 
   static async findById(id) {
     const query = `
-      SELECT h.*, hl.name as level_name, hl.level_order, c.name as company_name, 
+      SELECT h.*, hl.name as level_name, hl.level_order, hl.icon, c.name as company_name,
              ph.name as parent_name
       FROM hierarchy h
       JOIN hierarchy_level hl ON h.level_id = hl.id
@@ -32,7 +33,7 @@ class Hierarchy {
 
   static async findByCompany(company_id) {
     const query = `
-      SELECT h.*, hl.name as level_name, hl.level_order, c.name as company_name,
+      SELECT h.*, hl.name as level_name, hl.level_order, hl.icon, c.name as company_name,
              ph.name as parent_name
       FROM hierarchy h
       JOIN hierarchy_level hl ON h.level_id = hl.id
@@ -47,9 +48,9 @@ class Hierarchy {
 
   static async getHierarchyTree(company_id = null) {
     let query = `
-      SELECT 
+      SELECT
         h.id, h.name, h.parent_id, h.company_id, h.can_attach_device, h.created_at, h.level_id,
-        hl.name AS level_name, hl.level_order,
+        hl.name AS level_name, hl.level_order, hl.icon,
         c.name AS company_name,
         d.id as device_id, d.serial_number, d.metadata, d.created_at as device_created_at,
         dt.type_name as device_type, dt.logo as device_logo,
@@ -100,6 +101,7 @@ class Hierarchy {
           level_id: row.level_id,
           level: row.level_name,
           level_order: row.level_order,
+          icon: row.icon,
           parent_id: row.parent_id,
           can_attach_device: row.can_attach_device,
           created_at: row.created_at,
@@ -166,6 +168,7 @@ class Hierarchy {
       updated_at: this.updated_at,
       level_name: this.level_name,
       level_order: this.level_order,
+      icon: this.icon,
       company_name: this.company_name,
       parent_name: this.parent_name
     };

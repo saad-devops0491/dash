@@ -7,18 +7,18 @@ const seedHierarchyLevels = async () => {
 
     // Create hierarchy levels as per TL's requirements
     const levels = [
-      { id: 1, level_order: 1, name: 'Region' },
-      { id: 2, level_order: 2, name: 'Area' },
-      { id: 3, level_order: 3, name: 'Field' },
-      { id: 4, level_order: 4, name: 'Well' }
+      { id: 1, level_order: 1, name: 'Region', icon: 'region' },
+      { id: 2, level_order: 2, name: 'Area', icon: 'area' },
+      { id: 3, level_order: 3, name: 'Field', icon: 'field' },
+      { id: 4, level_order: 4, name: 'Well', icon: 'well' }
     ];
 
     for (const levelData of levels) {
       await database.query(`
-        INSERT INTO hierarchy_level (id, level_order, name) 
-        VALUES ($1, $2, $3)
+        INSERT INTO hierarchy_level (id, level_order, name, icon)
+        VALUES ($1, $2, $3, $4)
         ON CONFLICT (id) DO NOTHING
-      `, [levelData.id, levelData.level_order, levelData.name]);
+      `, [levelData.id, levelData.level_order, levelData.name, levelData.icon]);
     }
 
     console.log('✅ Hierarchy levels seeded successfully');

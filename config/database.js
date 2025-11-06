@@ -88,6 +88,7 @@ class Database {
           id BIGSERIAL PRIMARY KEY,
           level_order INTEGER NOT NULL UNIQUE,
           name TEXT NOT NULL,
+          icon VARCHAR(50),
           created_at TIMESTAMPTZ NOT NULL DEFAULT now()
         )
       `);
